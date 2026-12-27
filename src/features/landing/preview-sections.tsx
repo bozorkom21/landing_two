@@ -8,6 +8,7 @@ import { FormatGallery } from "./format-gallery";
 import { PromptPreview } from "./prompt-preview";
 import { AccessPlaceholder } from "./access-placeholder";
 import { sections } from "./data";
+import { ScrollChrome } from "@/components/layout/scroll-chrome";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section id={id} className="section reveal"><h2>{title}</h2>{children}</section>;
@@ -36,7 +37,7 @@ export function PreviewSections() {
       <Section id="earn" title="Applications"><p>Original examples and outcome claims are not verified.</p></Section>
       <Section id="faq" title="FAQ"><details><summary>Is this the original site?</summary><p>No. This is a working structural reconstruction.</p></details><details><summary>Is protected material available?</summary><p>No. Access must be connected to a verified authorization service.</p></details></Section>
       <Section id="unlock" title="Access"><AccessPlaceholder /></Section>
-      <aside className="dock"><span>Development preview</span><a href="#unlock" className="btn primary">Access</a></aside>
+      <ScrollChrome />
     </div>
   );
 }

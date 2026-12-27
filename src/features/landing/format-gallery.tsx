@@ -10,7 +10,7 @@ export function FormatGallery() {
   const count = sampleFormats.length;
   return (
     <div className="card">
-      <div className="media-placeholder" aria-label="Media placeholder">{String(index + 1).padStart(2, "0")}</div>
+      <div key={item.id} className="media-placeholder gallery-transition" aria-label="Media placeholder">{String(index + 1).padStart(2, "0")}</div>
       <h3 aria-live="polite">{item.title}</h3>
       <p>{item.description}</p>
       <div className="controls">
