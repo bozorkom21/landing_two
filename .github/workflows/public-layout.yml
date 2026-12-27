@@ -1,0 +1,30 @@
+name: Public layout source extraction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-layout.yml'
+      - 'scripts/extract-public-layout.mjs'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright postcss
+      - run: npx playwright install chromium
+      - run: node scripts/extract-public-layout.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-layout-metadata
+          path: public-layout-report.json
+          retention-days: 7
