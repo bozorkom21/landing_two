@@ -65,6 +65,38 @@ try {
         if (!target.external) {
           await page.screenshot({ path: output + "/preview-" + viewport.width + ".png", animations:"disabled" });
         }
+        if (!target.external) {
+          await page.waitForTimeout(1100);
+          const before = await page.locator(".deck-card[data-offset='0']").getAttribute("aria-label");
+          await page.locator(".deck-card[data-offset='1']").click();
+          await page.waitForTimeout(950);
+          const after = await page.locator(".deck-card[data-offset='0']").getAttribute("aria-label");
+          await page.evaluate(() => scrollTo({top: 1200, behavior:"instant"}));
+          await page.waitForTimeout(650);
+          const scrolled = await page.evaluate(() => ({
+            progress: document.querySelector(".scroll-progress")?.style.transform || "",
+            dockVisible: document.querySelector(".dock")?.getAttribute("data-visible"),
+            revealed: document.querySelectorAll(".reveal.is-visible").length,
+          }));
+          await page.emulateMedia({ reducedMotion:"reduce" });
+          const reduced = await page.evaluate(() => ({
+            cardAnimation: getComputedStyle(document.querySelector(".deck-card")).animationName,
+            cardTransition: getComputedStyle(document.querySelector(".deck-card")).transitionDuration,
+            scrolling: getComputedStyle(document.documentElement).scrollBehavior,
+          }));
+          await page.emulateMedia({ reducedMotion:"no-preference" });
+          await page.evaluate(() => scrollTo({top:0,behavior:"instant"}));
+          await page.waitForTimeout(500);
+          entry.interactions = {
+            cardChanged: before !== after,
+            scrolled,
+            reduced,
+          };
+          if (before === after || !scrolled.progress || scrolled.progress === "scaleX(0)" ||
+              reduced.cardAnimation !== "none" || reduced.scrolling !== "auto") {
+            throw new Error("Motion interaction assertion failed");
+          }
+        }
         // Observe scroll behavior only on visible public landing. No interaction with access controls.
         entry.scroll = await page.evaluate(async () => {
           const items = [];

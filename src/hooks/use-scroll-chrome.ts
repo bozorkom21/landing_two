@@ -18,7 +18,7 @@ export function useScrollChrome() {
       frame = 0;
       const max = document.documentElement.scrollHeight - innerHeight;
       const fraction = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
-      const visible = hero.getBoundingClientRect().bottom < innerHeight * .85 &&
+      const visible = scrollY > 80 && hero.getBoundingClientRect().bottom < innerHeight * .85 &&
         access.getBoundingClientRect().top > innerHeight * .72;
       progress.style.transform = "scaleX(" + fraction + ")";
       if (visible !== wasVisible) {

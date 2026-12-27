@@ -34,7 +34,7 @@ h2 { font-size: clamp(34px,4.4vw,62px); font-weight: 500; line-height: 1.06; let
   color: var(--ink); cursor: pointer; box-shadow: 0 8px 24px #14141415;
   transform: translate(calc(-50% + var(--x)), -50%) rotate(var(--rot)) scale(var(--scale));
   transition: transform .9s cubic-bezier(.2,.9,.25,1.08), box-shadow .25s ease;
-  animation: deck-deal .9s cubic-bezier(.2,.9,.25,1.08) both;
+  animation: deck-deal .9s cubic-bezier(.2,.9,.25,1.08) backwards;
 }
 .deck-card[data-offset="-1"] { --x: -54%; --rot: -13deg; --scale: .91; z-index: 1; animation-delay: 90ms; }
 .deck-card[data-offset="0"] { z-index: 3; }
