@@ -1,0 +1,333 @@
+{
+  "origin": "https://sophienavarrett.online",
+  "assets": [
+    {
+      "sourcePath": "/media/beach-bag.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1068
+      ],
+      "sections": [
+        "hero go",
+        "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/city-bag.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1066
+      ],
+      "sections": [
+        "hero go"
+      ]
+    },
+    {
+      "sourcePath": "/media/friends.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1066
+      ],
+      "sections": [
+        "hero go",
+        "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/hair-dye.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "clips"
+      ]
+    },
+    {
+      "sourcePath": "/media/hair-dye.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1060
+      ],
+      "sections": [
+        "hero go",
+        "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/iced-coffee.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1060
+      ],
+      "sections": [
+        "hero go",
+        "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/lip-gloss.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1066
+      ],
+      "sections": [
+        "hero go"
+      ]
+    },
+    {
+      "sourcePath": "/media/necklace.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1066
+      ],
+      "sections": [
+        "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/onesie.webp",
+      "type": "image",
+      "naturalSize": [
+        600,
+        1060
+      ],
+      "sections": [
+        "hero go",
+        "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/p-green-juice.webp",
+      "type": "image",
+      "naturalSize": [
+        720,
+        1280
+      ],
+      "sections": [
+        "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-airport.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-bandana.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-beach-bag.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-blonde.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "band",
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-car-girl.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-city-bag.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-friends.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-green-juice.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-hair-dye.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-iced-coffee.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-jersey.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-lip-gloss.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-necklace.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "band",
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-onesie.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "band",
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-pink-bob.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-red-seats.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "band",
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-redhead.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/t-spritz.webp",
+      "type": "image",
+      "naturalSize": [
+        220,
+        220
+      ],
+      "sections": [
+        "wave"
+      ]
+    },
+    {
+      "sourcePath": "/media/turnaround.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "inside"
+      ]
+    }
+  ]
+}

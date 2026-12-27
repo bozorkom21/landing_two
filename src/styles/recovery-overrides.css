@@ -1,0 +1,42 @@
+/* Only new adaptation rules, separate from recovered production CSS. */
+body{font-family:"Inter Tight Variable","Inter Tight",system-ui,sans-serif}
+.recovered-page{overflow-x:clip}
+.recovery-brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lime);font-size:23px}
+.recovery-media{display:block;width:100%;height:100%;object-fit:cover}
+.media-unavailable{display:grid;place-items:center;overflow:hidden;color:var(--ink);font-size:clamp(11px,1.5vw,15px);text-align:center;position:relative;isolation:isolate;background:var(--grey)}
+.media-unavailable:before{content:"";position:absolute;inset:12%;border:1px solid #14141420;border-radius:inherit;z-index:-1}
+.media-unavailable>span{padding:6px 10px;font-weight:500}
+.fan button .recovery-media,.stairs .card .recovery-media{height:100%;width:100%;object-fit:cover}
+.hero h1{max-width:13ch}
+.hero .lead{min-height:3em}
+.proof{min-height:316px}
+.stage-media{position:relative;grid-column:2;height:clamp(440px,48vw,650px);aspect-ratio:9/16;border:0;padding:0;border-radius:var(--r);overflow:hidden;margin-bottom:-90px;box-shadow:0 30px 60px #0003;background:#0002}
+.stage-media .recovery-media{animation:recovery-clip .4s ease both}
+@keyframes recovery-clip{from{opacity:.5;transform:scale(1.025)}}
+.statement-thumb{display:inline-grid;vertical-align:-.12em;width:1em;height:1em;border-radius:.26em;margin:0 .08em}
+.statement-thumb>span,.wave-tile>span{display:none}
+.statement-group{display:contents}
+.js .say .statement-group{color:inherit}
+.js .say .say-word.lit{color:var(--ink)}
+.folder .grid .recovery-media{aspect-ratio:4/5;border-radius:18px;height:auto}
+.review-toggle{display:flex;gap:10px;align-items:center;padding:24px 0 10px}
+.wave-tile{position:absolute;left:0;width:clamp(64px,6.5vw,88px);height:auto;aspect-ratio:1;border-radius:20px}
+.wave-tile.top{top:44px}.wave-tile.bot{bottom:44px}
+.wave-center{max-width:360px;position:relative;z-index:1}
+.access-banner{padding:40px;text-align:center;margin-bottom:28px}
+.access-banner p{margin:12px auto;max-width:52ch}
+.gatebox{margin-block:28px}
+.gate .btn:disabled{cursor:not-allowed}
+.recovery-dialog{width:min(360px,calc(100vw - 32px));max-height:90vh;border-radius:var(--r);overflow:hidden;background:var(--bg);color:var(--ink)}
+.recovery-dialog .recovery-media{height:auto;aspect-ratio:9/16;max-height:72vh}
+.recovery-dialog p{padding:12px;text-align:center;font-size:14px}
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:0;transform:scaleX(0);transform-origin:left;pointer-events:none}
+@media(max-width:800px){
+  .proof{min-height:0}
+  .stage-media{grid-column:1;height:auto;width:min(66vw,300px);margin-bottom:84px}
+  .stairs .card,.js .stairs .card{position:relative;left:0;top:0;flex:0 0 58vw;scroll-snap-align:center}
+  .hero .lead{min-height:0}
+  .wave-center{max-width:268px}
+  .access-banner{padding:28px 16px}
+}
+@media(prefers-reduced-motion:reduce){.js .hero:not(.go) :is(.w,.fan button,.fan .tag,.lead,.cta){opacity:1}.js .say .say-word{color:var(--ink)}.js .prices:not(.in) .price{opacity:1}}
