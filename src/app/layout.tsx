@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "@fontsource-variable/inter-tight";
 import "./globals.css";
+import "./reference-geometry.css";
 
 // Recovery workspace metadata, not original metadata.
 export const metadata: Metadata = {

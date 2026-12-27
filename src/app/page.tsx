@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <>
       <LandingHeader />
-      <main id="top" className="wrap">
+      <main id="top" className="landing-main">
         <PreviewSections />
       </main>
       <LandingFooter />
