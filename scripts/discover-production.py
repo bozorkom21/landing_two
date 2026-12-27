@@ -37,6 +37,11 @@ def enqueue(ref, base=ORIGIN + "/", why="reference", kind="asset"):
     if not ref or len(ref) > 2048:
         return
     url = urljoin(base, ref)
+    # Known static files were observed in HTML with cache-busting queries.
+    # Request their canonical public URL without query values.
+    parsed = urlsplit(url)
+    if parsed.scheme == "https" and parsed.netloc == "sophienavarrett.online" and parsed.path in ("/app.js", "/content.js", "/prompts.js", "/style.css"):
+        url = ORIGIN + parsed.path
     if not allowed(url):
         return
     if kind != "entry" and not EXT.search(urlsplit(url).path):
@@ -174,6 +179,48 @@ report["summary"] = {
     "embedded_sources": sum(m["embedded_sources"] for m in report["maps"]),
     "unvisited_candidates": len(queue),
 }
+
+# Publish structural metadata only; no course text, code, keys or unlock values.
+module_map = []
+def safe_names(items):
+    return sorted(set(x for x in items if len(x) <= 80 and not re.search(r"secret|password|passwd|token|credential|api.?key", x, re.I)))[:150]
+
+for filename in ("app.js", "content.js", "prompts.js", "style.css", "index.html"):
+    file = ROOT / filename
+    if not file.is_file():
+        continue
+    data = file.read_bytes()
+    source = data.decode("utf-8", errors="replace")
+    item = {"file":filename, "bytes":len(data), "sha256":sha(data)}
+    if filename == "app.js":
+        item["named_functions"] = safe_names(re.findall(r"\b(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(", source))
+        item["event_types"] = safe_names(re.findall(r"""\baddEventListener\s*\(\s*["']([a-zA-Z-]+)["']""", source))
+        item["element_ids"] = safe_names(re.findall(r"""\bgetElementById\s*\(\s*["']([a-zA-Z0-9_-]+)["']""", source))
+        item["feature_signals"] = {
+            "react": bool(re.search(r"\bReact(?:DOM)?\b|react/jsx-runtime", source)),
+            "vite": "__vite" in source,
+            "dynamic_import": bool(re.search(r"\bimport\s*\(", source)),
+            "fetch": bool(re.search(r"\bfetch\s*\(", source)),
+            "hash_navigation": "location.hash" in source or "hashchange" in source,
+            "local_storage": "localStorage" in source,
+            "session_storage": "sessionStorage" in source,
+            "dialog": "showModal" in source,
+            "intersection_observer": "IntersectionObserver" in source,
+            "clipboard": "clipboard" in source,
+        }
+    elif filename == "style.css":
+        item["media_query_count"] = source.count("@media")
+        item["keyframe_count"] = source.count("@keyframes")
+        item["class_selectors"] = safe_names(re.findall(r"\.([a-zA-Z_][a-zA-Z0-9_-]*)\b", source))
+        item["custom_properties"] = safe_names(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:", source))
+    elif filename == "index.html":
+        item["element_ids"] = safe_names(re.findall(r"""\bid=["']([a-zA-Z0-9_-]+)["']""", source))
+        item["section_count"] = len(re.findall(r"<section\b", source, re.I))
+    else:
+        item["content_module"] = True
+    module_map.append(item)
+report["module_map"] = module_map
+print(json.dumps(module_map, indent=2))
 Path("recovery-report.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report["summary"], indent=2))
 if not report["summary"]["entry_html"]:
