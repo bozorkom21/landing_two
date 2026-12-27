@@ -2,6 +2,18 @@
   "origin": "https://sophienavarrett.online",
   "assets": [
     {
+      "sourcePath": "/media/beach-bag.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "hero-dialog",
+        "clips"
+      ]
+    },
+    {
       "sourcePath": "/media/beach-bag.webp",
       "type": "image",
       "naturalSize": [
@@ -14,6 +26,18 @@
       ]
     },
     {
+      "sourcePath": "/media/city-bag.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "hero-dialog",
+        "clips"
+      ]
+    },
+    {
       "sourcePath": "/media/city-bag.webp",
       "type": "image",
       "naturalSize": [
@@ -22,6 +46,18 @@
       ],
       "sections": [
         "hero go"
+      ]
+    },
+    {
+      "sourcePath": "/media/friends.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "hero-dialog",
+        "clips"
       ]
     },
     {
@@ -37,6 +73,83 @@
       ]
     },
     {
+      "sourcePath": "/media/h-beach-bag.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "formats-hover"
+      ]
+    },
+    {
+      "sourcePath": "/media/h-f-recipe.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "formats-hover"
+      ]
+    },
+    {
+      "sourcePath": "/media/h-friends.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "formats-hover"
+      ]
+    },
+    {
+      "sourcePath": "/media/h-hair-dye.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "formats-hover"
+      ]
+    },
+    {
+      "sourcePath": "/media/h-iced-coffee.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "formats-hover"
+      ]
+    },
+    {
+      "sourcePath": "/media/h-necklace.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "formats-hover"
+      ]
+    },
+    {
+      "sourcePath": "/media/h-onesie.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "formats-hover"
+      ]
+    },
+    {
       "sourcePath": "/media/hair-dye.mp4",
       "type": "video",
       "naturalSize": [
@@ -44,7 +157,8 @@
         0
       ],
       "sections": [
-        "clips"
+        "clips",
+        "hero-dialog"
       ]
     },
     {
@@ -60,6 +174,18 @@
       ]
     },
     {
+      "sourcePath": "/media/iced-coffee.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "hero-dialog",
+        "clips"
+      ]
+    },
+    {
       "sourcePath": "/media/iced-coffee.webp",
       "type": "image",
       "naturalSize": [
@@ -69,6 +195,18 @@
       "sections": [
         "hero go",
         "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/lip-gloss.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "hero-dialog",
+        "clips"
       ]
     },
     {
@@ -83,6 +221,17 @@
       ]
     },
     {
+      "sourcePath": "/media/necklace.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "clips"
+      ]
+    },
+    {
       "sourcePath": "/media/necklace.webp",
       "type": "image",
       "naturalSize": [
@@ -91,6 +240,18 @@
       ],
       "sections": [
         "formats"
+      ]
+    },
+    {
+      "sourcePath": "/media/onesie.mp4",
+      "type": "video",
+      "naturalSize": [
+        0,
+        0
+      ],
+      "sections": [
+        "hero-dialog",
+        "clips"
       ]
     },
     {

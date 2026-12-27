@@ -1,24 +1,34 @@
-# landing_two — structural recovery preview
+# landing_two — Next.js public landing recovery
 
-Production discovery succeeded through GitHub Actions. Five original build files were identified; source maps were not found. The home page is now a new Next.js structural preview based on observed HTML IDs and JavaScript feature markers, not an exact reproduction.
+This is a development reconstruction of the public landing page structure, not an exact replica. The original CSS and public structural metadata were retrieved by GitHub Actions, and the public behavior trace verifies the seven-card hero, seven format previews, eight-clip stage, tabs, FAQ and scroll interface. Source maps were not found.
 
-See [verified module map](docs/recovered-module-map.md) and [Actions pipeline](docs/github-actions.md). Original content, media, CSS and access behavior are not included.
+## Run
 
-## Run locally
+Node.js 22+, npm.
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run typecheck
 npm run lint
 npm run build
 ```
 
-## Recovery
+Use `npm install` until the dependency lockfile workflow has successfully committed package-lock.json.
+
+## Source and validation
+
+- [Public recovery evidence](docs/public-recovery.md)
+- [Visual and motion QA protocol](docs/qa-protocol.md)
+- [Reference metrics](docs/reference-metrics.md)
+- [Recovery pipeline](docs/github-actions.md)
+
+The public stylesheet is in `src/styles/recovered-reference.css`; inferred adaptation is separate. React components are under `src/features/recovered`.
+
+No original paid content, credentials, authorization or purchase integration is included. Original media is not committed. The manifest records 43 observed public image/video paths; files require an explicit permission record and matching hash before local import.
 
 ```sh
-python3 scripts/discover-production.py
-npm run audit:build -- ./recovery-input
+node scripts/import-approved-media.mjs ./authorized-media ./approval.json
 ```
 
-The discovery workflow produces a structural report and verifies Next.js. Raw source capture is only uploaded as an artifact if the repository is private. Review rights, secrets and protected content before publishing original files. The initial scaffold passed TypeScript, ESLint and next build on GitHub Actions; check the latest run for the current preview.
+The preview labels missing resources. Pixel Perfect and complete Motion Perfect are not yet achieved.

@@ -1,0 +1,103 @@
+{
+  "hero": [
+    {
+      "index": 0,
+      "file": "iced-coffee.mp4"
+    },
+    {
+      "index": 1,
+      "file": "lip-gloss.mp4"
+    },
+    {
+      "index": 2,
+      "file": "city-bag.mp4"
+    },
+    {
+      "index": 3,
+      "file": "onesie.mp4"
+    },
+    {
+      "index": 4,
+      "file": "friends.mp4"
+    },
+    {
+      "index": 5,
+      "file": "hair-dye.mp4"
+    },
+    {
+      "index": 6,
+      "file": "beach-bag.mp4"
+    }
+  ],
+  "formats": [
+    {
+      "index": 0,
+      "image": "friends.webp",
+      "video": "h-friends.mp4"
+    },
+    {
+      "index": 1,
+      "image": "onesie.webp",
+      "video": "h-onesie.mp4"
+    },
+    {
+      "index": 2,
+      "image": "necklace.webp",
+      "video": "h-necklace.mp4"
+    },
+    {
+      "index": 3,
+      "image": "hair-dye.webp",
+      "video": "h-hair-dye.mp4"
+    },
+    {
+      "index": 4,
+      "image": "beach-bag.webp",
+      "video": "h-beach-bag.mp4"
+    },
+    {
+      "index": 5,
+      "image": "p-green-juice.webp",
+      "video": "h-f-recipe.mp4"
+    },
+    {
+      "index": 6,
+      "image": "iced-coffee.webp",
+      "video": "h-iced-coffee.mp4"
+    }
+  ],
+  "clips": [
+    {
+      "file": "hair-dye.mp4",
+      "color": "rgb(59, 75, 255)"
+    },
+    {
+      "file": "onesie.mp4",
+      "color": "rgb(143, 196, 255)"
+    },
+    {
+      "file": "friends.mp4",
+      "color": "rgb(52, 180, 115)"
+    },
+    {
+      "file": "city-bag.mp4",
+      "color": "rgb(243, 125, 64)"
+    },
+    {
+      "file": "necklace.mp4",
+      "color": "rgb(183, 24, 63)"
+    },
+    {
+      "file": "beach-bag.mp4",
+      "color": "rgb(61, 174, 214)"
+    },
+    {
+      "file": "iced-coffee.mp4",
+      "color": "rgb(243, 208, 42)"
+    },
+    {
+      "file": "lip-gloss.mp4",
+      "color": "rgb(247, 170, 187)"
+    }
+  ]
+}

@@ -40,3 +40,42 @@ body{font-family:"Inter Tight Variable","Inter Tight",system-ui,sans-serif}
   .access-banner{padding:28px 16px}
 }
 @media(prefers-reduced-motion:reduce){.js .hero:not(.go) :is(.w,.fan button,.fan .tag,.lead,.cta){opacity:1}.js .say .say-word{color:var(--ink)}.js .prices:not(.in) .price{opacity:1}}
+
+/* Measured public geometry; reserve known dimensions for omitted source content.
+   Reserved space does not imply that the missing content was recovered. */
+.hero-line{display:contents}
+.hero .w{white-space:pre}
+.desktop-only{display:none}
+#inside .folder{min-height:1176.8px}
+.sample-outline-label{font-size:15px;color:#cfcfcb;padding:12px 0}
+.earn-heading{min-height:131.4px}
+#waysnote{min-height:67.5px}
+#prices{min-height:300.9px}
+#unlock{min-height:963.2px}
+.format-hover-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage-media video{width:100%;height:100%;margin:0;box-shadow:none;object-fit:cover}
+.recovery-dialog video{height:min(86vh,calc((100vw - 32px)*16/9));width:100%}
+@media(min-width:1001px){
+  .hero-line{display:block;white-space:nowrap}
+  .desktop-only{display:initial}
+}
+@media(min-width:621px) and (max-width:800px){
+  #inside .inside-info{min-height:560.4px}
+  #inside .folder{min-height:1166.8px}
+  .earn-heading{min-height:141.9px}
+  .sw .txt{min-height:102.4px}
+  .cost-info{min-height:172.4px}
+  #prices{min-height:420px}
+  #unlock{min-height:964.5px}
+}
+@media(max-width:620px){
+  .proof{min-height:420px}
+  .sw .txt{min-height:101px}
+  #inside .inside-info{min-height:421.4px}
+  #inside .folder{min-height:1276.8px}
+  .earn-heading{min-height:139.1px}
+  .way{min-height:228.35px}
+  .cost-info{min-height:255.1px}
+  #prices{min-height:420px}
+  #unlock{min-height:1169.7px}
+}
