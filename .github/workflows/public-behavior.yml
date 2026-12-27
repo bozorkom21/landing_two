@@ -26,5 +26,7 @@ jobs:
         if: always()
         with:
           name: public-behavior-trace
-          path: public-behavior.json
+          path: |
+            public-behavior.json
+            public-catalog.json
           retention-days: 7

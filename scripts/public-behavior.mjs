@@ -35,6 +35,47 @@ try{
     if(row.after.dialogOpen){await page.keyboard.press("Escape");await page.waitForTimeout(200)}
   }catch(e){row.error=String(e.message).slice(0,220);await page.keyboard.press("Escape")}
  }
+
+ // Enumerate only public controls that were already observed; never interact with the gate.
+ const catalog={hero:[],formats:[],clips:[]};
+ const getPublicMedia=()=>page.evaluate(()=>{
+   const sanitize=v=>{try{const u=new URL(v,location.href);return u.origin===location.origin&&/^\/media\/[a-zA-Z0-9_.-]+$/.test(u.pathname)?u.pathname:null}catch{return null}};
+   return {
+     dialogOpen:!!document.querySelector("dialog")?.open,
+     dialogFile:sanitize(document.querySelector("dialog video")?.getAttribute("src")||""),
+     stageFile:sanitize(document.querySelector("#stage video")?.getAttribute("src")||""),
+     stageColor:getComputedStyle(document.querySelector("#stage")).backgroundColor,
+     cards:[...document.querySelectorAll("#cards button")].map(b=>({image:sanitize(b.querySelector("img")?.getAttribute("src")||""),videos:[...b.querySelectorAll("video")].map(v=>({src:sanitize(v.getAttribute("src")||""),className:v.className,paused:v.paused})),className:b.className}))
+   }
+ });
+ for(let i=0;i<7;i++){
+   try{
+     const b=page.locator("#fan button").nth(i);
+     await b.scrollIntoViewIfNeeded();await b.click({timeout:3000});await page.waitForTimeout(250);
+     const snap=await getPublicMedia();catalog.hero.push({index:i,dialogOpen:snap.dialogOpen,file:snap.dialogFile});
+     if(snap.dialogOpen)await page.keyboard.press("Escape");
+   }catch(e){catalog.hero.push({index:i,error:String(e.message).slice(0,140)});await page.keyboard.press("Escape")}
+ }
+ for(let i=0;i<7;i++){
+   try{
+     const b=page.locator("#cards button").nth(i);
+     await b.scrollIntoViewIfNeeded();await b.hover({timeout:3000});await page.waitForTimeout(250);
+     const hover=await getPublicMedia();
+     await b.click({timeout:3000});await page.waitForTimeout(250);
+     const click=await getPublicMedia();
+     catalog.formats.push({index:i,hover: hover.cards[i],click:click.cards[i],dialog:click.dialogOpen});
+     if(click.dialogOpen)await page.keyboard.press("Escape");
+   }catch(e){catalog.formats.push({index:i,error:String(e.message).slice(0,140)});await page.keyboard.press("Escape")}
+ }
+ const seen=new Set();
+ for(let i=0;i<20;i++){
+   const snap=await getPublicMedia(),key=snap.stageFile;
+   if(!key||seen.has(key))break;
+   seen.add(key);catalog.clips.push({file:key,color:snap.stageColor});
+   try{await page.locator("#next").click({timeout:3000});await page.waitForTimeout(350)}catch{break}
+ }
+ await writeFile("public-catalog.json",JSON.stringify(catalog,null,2)+"\n");
+ console.log("PUBLIC_CATALOG "+JSON.stringify(catalog));
  await context.close();
 }finally{await browser.close()}
 await writeFile("public-behavior.json",JSON.stringify(result,null,2)+"\n");
