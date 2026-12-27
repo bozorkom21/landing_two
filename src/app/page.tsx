@@ -1,6 +1,15 @@
-import { RecoveryNotice } from "@/components/recovery/recovery-notice";
+import { LandingHeader } from "@/components/layout/landing-header";
+import { PreviewSections } from "@/features/landing/preview-sections";
+import { LandingFooter } from "@/components/layout/landing-footer";
 
 export default function Home() {
-  // TODO: inferred from build — replace only with verified original components.
-  return <RecoveryNotice />;
+  return (
+    <>
+      <LandingHeader />
+      <main id="top" className="wrap">
+        <PreviewSections />
+      </main>
+      <LandingFooter />
+    </>
+  );
 }
