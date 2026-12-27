@@ -1,0 +1,76 @@
+name: Production recovery and Next.js checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recovery.yml'
+      - 'scripts/discover-production.py'
+      - 'scripts/audit-build.mjs'
+      - 'src/**'
+      - 'package*.json'
+      - 'next.config.ts'
+      - 'tsconfig.json'
+      - 'eslint.config.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: recovery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Discover public build resources
+        run: python3 scripts/discover-production.py
+      - name: Extract local source maps
+        if: always()
+        run: |
+          if [ -d recovery-input ] && [ -n "$(find recovery-input -type f -print -quit)" ]; then
+            node scripts/audit-build.mjs recovery-input
+          fi
+      - name: Upload discovery report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-discovery-report
+          path: recovery-report.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve original captures (private repository only)
+        if: always() && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-recovery-capture
+          path: |
+            recovery-input/
+            recovery-output/
+          if-no-files-found: ignore
+          retention-days: 3
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Save resolved dependency lock
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nextjs-package-lock
+          path: package-lock.json
+          retention-days: 7
